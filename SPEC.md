@@ -157,7 +157,7 @@ for row in git('ls-tree', '-r', base).decode().splitlines():
     info, name = row.split('\t', 1)
     p = Path(name)
     if p.suffix != '.html':
-        assert git('hash-object', name).decode().strip() == info.split()[2], name
+        assert git('hash-object', '--no-filters', name).decode().strip() == info.split()[2], name
         continue
     pages += 1
     old, new = Page(git('show', base + ':' + name)), Page(p.read_bytes())
